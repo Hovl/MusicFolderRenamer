@@ -4,6 +4,7 @@ import com.mpatric.mp3agic.ID3v2;
 import com.mpatric.mp3agic.ID3v24Tag;
 import com.mpatric.mp3agic.Mp3File;
 
+import java.io.File;
 import java.util.Calendar;
 import java.util.Date;
 
@@ -13,7 +14,7 @@ import java.util.Date;
  * Time: 10:52 PM
  * Copyright (c) 2013
  */
-public class SolidSteelFileTags {
+public class SolidSteelFileTagsMp3agic {
 	private String fileName;
 	private Mp3File file;
 
@@ -23,7 +24,7 @@ public class SolidSteelFileTags {
 	private String part2;
 	private String extension;
 
-	public SolidSteelFileTags(String fileName) {
+	public SolidSteelFileTagsMp3agic(String fileName) {
 		this.fileName = fileName;
 		System.out.println(fileName);
 
@@ -34,7 +35,8 @@ public class SolidSteelFileTags {
 		}
 	}
 
-	public SolidSteelFileTags(String fileName, Date date, String name, String part1, String part2, String extension) {
+	public SolidSteelFileTagsMp3agic(String fileName, Date date, String name, String part1, String part2,
+									 String extension) {
 		this(fileName);
 
 		this.date = date;
@@ -80,7 +82,12 @@ public class SolidSteelFileTags {
 			System.out.println("->" + fileNewName);
 
 			file.save(fileNewName);
+
+			if(!new File(fileName).delete()) {
+				System.out.println("Cannot delete original file: " + fileName);
+			}
 		} catch (Exception e) {
+			e.printStackTrace();
 			System.out.println(fileName + " is not readable!");
 		}
 	}
